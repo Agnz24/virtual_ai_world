@@ -1,0 +1,219 @@
+{
+  "short_term": [
+    {
+      "id": "80329e14-54bb-495e-b126-6d23ca929893",
+      "timestamp": "2025-08-04T14:35:02.156643",
+      "role": "user",
+      "content": "hey hi",
+      "metadata": {}
+    },
+    {
+      "id": "0f6c654f-60be-4c61-b1ab-d598b6cfe657",
+      "timestamp": "2025-08-04T14:35:02.156671",
+      "role": "assistant",
+      "content": "Hello! I'm your Sales Assistant. I can help you with lead management, pipeline tracking, deal analysis, and sales research. What would you like to work on today?",
+      "metadata": {}
+    },
+    {
+      "id": "e9e11ccb-6d3b-4985-a7dd-05e2cdf516ec",
+      "timestamp": "2025-08-04T14:35:21.615742",
+      "role": "user",
+      "content": "what do you do",
+      "metadata": {}
+    },
+    {
+      "id": "5a741b05-cc5f-44fc-bd8c-f2871c8567b6",
+      "timestamp": "2025-08-04T14:35:21.615770",
+      "role": "assistant",
+      "content": "Hello! I'm your Sales Assistant. I can help you with lead management, pipeline tracking, deal analysis, and sales research. What would you like to work on today?",
+      "metadata": {}
+    },
+    {
+      "id": "8b960cb0-b8a8-4306-b3b3-75a1062add41",
+      "timestamp": "2025-08-04T14:43:29.885441",
+      "role": "user",
+      "content": "hello",
+      "metadata": {}
+    },
+    {
+      "id": "bef1e1ec-403d-438f-8151-3f986fe8e15e",
+      "timestamp": "2025-08-04T14:43:29.885490",
+      "role": "assistant",
+      "content": "Hello! I'm your Sales Assistant. I can help you with lead management, pipeline tracking, deal analysis, and sales research. What would you like to work on today?",
+      "metadata": {}
+    },
+    {
+      "id": "b5eb627d-1cb2-49fa-991c-3050b415fa7b",
+      "timestamp": "2025-08-05T11:16:17.419512",
+      "role": "user",
+      "content": "Calculate ROI for this deal",
+      "metadata": {}
+    },
+    {
+      "id": "c57dcc04-8476-47a4-aa1b-d46610b87855",
+      "timestamp": "2025-08-05T11:16:47.811980",
+      "role": "assistant",
+      "content": "Local LLM error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)",
+      "metadata": {}
+    },
+    {
+      "id": "779f9409-a25e-4e0d-ab02-1228b3e7076b",
+      "timestamp": "2025-08-05T11:18:18.571360",
+      "role": "user",
+      "content": "Sales performance is improving",
+      "metadata": {}
+    },
+    {
+      "id": "f5aae85c-59c0-401f-bb7f-560c9185f5a2",
+      "timestamp": "2025-08-05T11:18:32.961690",
+      "role": "assistant",
+      "content": "Hello! I'm your Sales Assistant. I can help you with lead management, pipeline tracking, deal analysis, and sales research. What would you like to work on today?\n\n**Based on the current context, I can assist with:**\n\n* **Lead qualification and pipeline management**\n* **ROI calculations and business metrics analysis**\n* **Market research and competitive intelligence**\n* **Customer data analysis and segmentation**\n\nHow can I assist you further?",
+      "metadata": {}
+    },
+    {
+      "id": "887b8be0-705c-4189-9813-d580b4caa301",
+      "timestamp": "2025-08-05T11:20:27.406995",
+      "role": "user",
+      "content": "Sales are up 20% this quarter",
+      "metadata": {}
+    },
+    {
+      "id": "e8344336-2781-4801-ac95-41057721c40e",
+      "timestamp": "2025-08-05T11:21:00.511084",
+      "role": "assistant",
+      "content": "Local LLM error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)",
+      "metadata": {}
+    },
+    {
+      "id": "b8b83a34-4f31-4389-b5d8-5af36beb81df",
+      "timestamp": "2025-08-05T11:37:02.481782",
+      "role": "user",
+      "content": "hey hi",
+      "metadata": {}
+    },
+    {
+      "id": "6216b1ac-74e8-4c7d-9ef1-09dec996c5d9",
+      "timestamp": "2025-08-05T11:37:36.014070",
+      "role": "assistant",
+      "content": "Local LLM error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)",
+      "metadata": {}
+    },
+    {
+      "id": "a716f848-8771-473a-9695-06b3f6769449",
+      "timestamp": "2025-08-05T11:41:40.330953",
+      "role": "user",
+      "content": "Calculate ROI for a $50,000 investment with $75,000 return",
+      "metadata": {}
+    },
+    {
+      "id": "733aa113-3edf-4b99-950e-4be31eb7a176",
+      "timestamp": "2025-08-05T11:42:08.275058",
+      "role": "assistant",
+      "content": "**ROI Calculation:**\n\nTo calculate the return on investment (ROI) for a $50,000 investment with a $75,000 return, we can use the following formula:\n\n**ROI = (Return / Investment) x 100%**\n\n**In this case:**\n\n* Return = $75,000\n* Investment = $50,000\n\n**ROI = ($75,000 \u00f7 $50,000) x 100% = 1.5 x 100% = 150%**\n\n**Conclusion:**\n\nThe ROI for this investment is 150%, indicating that the investment is highly profitable.\n\n**Additional Insights:**\n\n* This is a high ROI, indicating that the investment is likely to generate significant returns.\n* The ROI could be even higher if the investment had been made in a high-growth industry.\n* It's important to consider other factors, such as the risk tolerance of the investor and the potential for market fluctuations, when evaluating the ROI.",
+      "metadata": {}
+    },
+    {
+      "id": "d71cb3e7-d9e0-4bab-95e9-48a98884357b",
+      "timestamp": "2025-08-05T11:43:14.817803",
+      "role": "user",
+      "content": "Show me sales pipeline analysis",
+      "metadata": {}
+    },
+    {
+      "id": "95ea906a-9713-4882-ac84-4c38571a4104",
+      "timestamp": "2025-08-05T11:43:47.934002",
+      "role": "assistant",
+      "content": "Local LLM error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)",
+      "metadata": {}
+    },
+    {
+      "id": "a66a123a-4cce-4122-be7a-cd59336b7144",
+      "timestamp": "2025-08-05T11:52:06.568444",
+      "role": "user",
+      "content": "hey hi",
+      "metadata": {}
+    },
+    {
+      "id": "147ed073-0935-42c9-9534-62ba3c482b0d",
+      "timestamp": "2025-08-05T11:52:06.568485",
+      "role": "assistant",
+      "content": "Hello! I'm your Sales Assistant. I can help you with lead management, pipeline tracking, deal analysis, and sales research. What would you like to work on today?",
+      "metadata": {}
+    },
+    {
+      "id": "6d0863aa-015f-4ac9-9bf7-423827d5d80f",
+      "timestamp": "2025-08-05T11:52:30.093431",
+      "role": "user",
+      "content": "sales research",
+      "metadata": {}
+    },
+    {
+      "id": "3cc80ce4-5265-43fa-9a47-94f34731ce65",
+      "timestamp": "2025-08-05T11:52:30.093463",
+      "role": "assistant",
+      "content": "Hello! I'm your Sales Assistant. I can help you with lead management, pipeline tracking, deal analysis, and sales research. What would you like to work on today?",
+      "metadata": {}
+    },
+    {
+      "id": "2194aea5-31e8-4bb4-9875-cb016d88d557",
+      "timestamp": "2025-08-05T11:52:50.720483",
+      "role": "user",
+      "content": "pipeline tracking",
+      "metadata": {}
+    },
+    {
+      "id": "9c515feb-7e60-43f5-80c5-fcfcb18fcf05",
+      "timestamp": "2025-08-05T11:52:50.720533",
+      "role": "assistant",
+      "content": "Sales Pipeline Summary:\n- Total Leads: 0\n- New Leads: 0\n- Qualified Leads: 0\n- Active Deals: 0\n- Total Deal Value: $0",
+      "metadata": {}
+    },
+    {
+      "id": "2b19235b-df94-4335-8042-5ec2122ab919",
+      "timestamp": "2025-08-05T11:53:04.558505",
+      "role": "user",
+      "content": "sales research",
+      "metadata": {}
+    },
+    {
+      "id": "892480b1-0351-43a5-9b3f-a8ac97a141cf",
+      "timestamp": "2025-08-05T11:53:04.558528",
+      "role": "assistant",
+      "content": "Hello! I'm your Sales Assistant. I can help you with lead management, pipeline tracking, deal analysis, and sales research. What would you like to work on today?",
+      "metadata": {}
+    },
+    {
+      "id": "929a3bdc-d74e-4492-a20d-f8a1ed99cfe0",
+      "timestamp": "2025-08-05T11:53:15.280114",
+      "role": "user",
+      "content": "lead management",
+      "metadata": {}
+    },
+    {
+      "id": "1a2f9d89-02ee-4657-bf0b-17295f6a15f0",
+      "timestamp": "2025-08-05T11:53:15.280167",
+      "role": "assistant",
+      "content": null,
+      "metadata": {}
+    }
+  ],
+  "long_term": {
+    "leads": {
+      "value": [],
+      "timestamp": "2025-08-05T11:53:15.257930",
+      "access_count": 9
+    },
+    "deals": {
+      "value": [],
+      "timestamp": "2025-08-05T11:53:15.257952",
+      "access_count": 9
+    },
+    "customers": {
+      "value": {},
+      "timestamp": "2025-08-05T11:53:15.257957",
+      "access_count": 8
+    }
+  },
+  "context": {},
+  "saved_at": "2025-08-05T11:53:15.280170"
+}

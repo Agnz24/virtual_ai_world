@@ -1,0 +1,63 @@
+{
+  "short_term": [
+    {
+      "id": "04e9ffea-b61d-474f-a706-d1bbea3361af",
+      "timestamp": "2025-08-05T11:17:21.278994",
+      "role": "user",
+      "content": "Customer satisfaction metrics",
+      "metadata": {}
+    },
+    {
+      "id": "88365de5-f445-4e4d-a17d-ff3564dac162",
+      "timestamp": "2025-08-05T11:17:54.358418",
+      "role": "assistant",
+      "content": "Local LLM error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)",
+      "metadata": {}
+    },
+    {
+      "id": "1abae457-51d1-4de4-a223-7a2e3406bd60",
+      "timestamp": "2025-08-05T11:19:06.189639",
+      "role": "user",
+      "content": "Customer retention is critical",
+      "metadata": {}
+    },
+    {
+      "id": "3e743041-d12b-4197-a8ce-c10cf4281db2",
+      "timestamp": "2025-08-05T11:19:39.239854",
+      "role": "assistant",
+      "content": "Local LLM error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)",
+      "metadata": {}
+    },
+    {
+      "id": "9c8a707d-4611-4e1d-b9eb-97b1e86fd93c",
+      "timestamp": "2025-08-05T11:27:27.153968",
+      "role": "user",
+      "content": "Customer satisfaction at 85%",
+      "metadata": {}
+    },
+    {
+      "id": "1dd3cfd1-5edb-425b-a617-b8a51af5fccc",
+      "timestamp": "2025-08-05T11:27:57.893563",
+      "role": "assistant",
+      "content": "Local LLM error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)",
+      "metadata": {}
+    },
+    {
+      "id": "744c48f1-d69f-4b2a-a351-81a4d8cd250a",
+      "timestamp": "2025-08-05T11:42:41.512071",
+      "role": "user",
+      "content": "What metrics should I track for customer retention?",
+      "metadata": {}
+    },
+    {
+      "id": "e208be5b-0cb8-49a8-abbe-19fa39dcfe45",
+      "timestamp": "2025-08-05T11:43:14.726561",
+      "role": "assistant",
+      "content": "Local LLM error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)",
+      "metadata": {}
+    }
+  ],
+  "long_term": {},
+  "context": {},
+  "saved_at": "2025-08-05T11:43:14.726594"
+}

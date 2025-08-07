@@ -1,0 +1,77 @@
+{
+  "short_term": [
+    {
+      "id": "bf67185e-3d96-4386-8f61-5bb08f1474b3",
+      "timestamp": "2025-08-05T11:16:47.969159",
+      "role": "user",
+      "content": "Analyze market opportunities",
+      "metadata": {}
+    },
+    {
+      "id": "beb546e3-5a31-43d7-b466-5fd711e2e3fc",
+      "timestamp": "2025-08-05T11:17:21.212152",
+      "role": "assistant",
+      "content": "Local LLM error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)",
+      "metadata": {}
+    },
+    {
+      "id": "163e85a9-ee26-4fe3-b022-94df95aedbf7",
+      "timestamp": "2025-08-05T11:18:33.012645",
+      "role": "user",
+      "content": "Market strategy needs adjustment",
+      "metadata": {}
+    },
+    {
+      "id": "c33a39f8-78c5-40c6-bd6a-369a1ec1be09",
+      "timestamp": "2025-08-05T11:19:06.106843",
+      "role": "assistant",
+      "content": "Local LLM error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)",
+      "metadata": {}
+    },
+    {
+      "id": "d68cb667-1437-4af8-a133-27c96b50f167",
+      "timestamp": "2025-08-05T11:21:01.051521",
+      "role": "user",
+      "content": "Need new market strategy for Q4",
+      "metadata": {}
+    },
+    {
+      "id": "ccb65f32-c9ec-4452-8d4e-95f793810b91",
+      "timestamp": "2025-08-05T11:27:27.088696",
+      "role": "assistant",
+      "content": "Local LLM error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)",
+      "metadata": {}
+    },
+    {
+      "id": "9f21aa18-9b97-4521-a97e-cf31c588e989",
+      "timestamp": "2025-08-05T11:42:08.371738",
+      "role": "user",
+      "content": "Analyze market opportunities in AI technology",
+      "metadata": {}
+    },
+    {
+      "id": "5a3f71b9-3064-43c8-96b5-7d80058a8c8e",
+      "timestamp": "2025-08-05T11:42:41.444853",
+      "role": "assistant",
+      "content": "Local LLM error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)",
+      "metadata": {}
+    },
+    {
+      "id": "a57b3141-3fe9-4f56-8949-74e4d917e15f",
+      "timestamp": "2025-08-05T11:43:48.041261",
+      "role": "user",
+      "content": "Conduct competitive analysis for our market position",
+      "metadata": {}
+    },
+    {
+      "id": "59c5e90a-2e1f-4444-b3d9-b92669dff252",
+      "timestamp": "2025-08-05T11:44:21.165105",
+      "role": "assistant",
+      "content": "Local LLM error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)",
+      "metadata": {}
+    }
+  ],
+  "long_term": {},
+  "context": {},
+  "saved_at": "2025-08-05T11:44:21.165140"
+}

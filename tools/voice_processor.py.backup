@@ -1,0 +1,361 @@
+import whisper
+import pyttsx3
+import speech_recognition as sr
+import tempfile
+import os
+import logging
+from typing import Optional, Dict
+import threading
+import queue
+import time
+import platform
+
+class VoiceProcessor:
+    """Advanced voice processing with Whisper STT and TTS - WSL Compatible"""
+    
+    _instance = None
+    _lock = threading.Lock()
+    
+    def __new__(cls, model_size: str = "tiny"):
+        if cls._instance is None:
+            with cls._lock:
+                if cls._instance is None:
+                    cls._instance = super(VoiceProcessor, cls).__new__(cls)
+                    cls._instance._initialized = False
+        return cls._instance
+    
+    def __init__(self, model_size: str = "tiny"):
+        if self._initialized:
+            print("🎤 VoiceProcessor already initialized (singleton)")
+            return
+            
+        print("🎤 Initializing VoiceProcessor (first time)...")
+        self.logger = logging.getLogger("VoiceProcessor")
+        self.audio_queue = queue.Queue()
+        self.is_listening = False
+        
+        print("🔍 Checking environment...")
+        # Check environment capabilities
+        self.wsl_mode = self._is_wsl()
+        self.audio_available = self._check_audio_availability()
+        print(f"WSL Mode: {self.wsl_mode}, Audio Available: {self.audio_available}")
+        
+        print("🧠 Loading Whisper model...")
+        # Initialize Whisper (this works in WSL)
+        try:
+            self.whisper_model = whisper.load_model(model_size)
+            print(f"✅ Whisper model '{model_size}' loaded successfully")
+            self.logger.info(f"Whisper model '{model_size}' loaded successfully")
+        except Exception as e:
+            print(f"❌ Failed to load Whisper model: {e}")
+            self.logger.error(f"Failed to load Whisper model: {e}")
+            self.whisper_model = None
+        
+        print("🔊 Initializing TTS...")
+        # Initialize TTS (this might work in WSL with dummy audio)
+        try:
+            self.tts_engine = pyttsx3.init()
+            self._configure_tts()
+            self.tts_available = True
+            print("✅ TTS initialized successfully")
+        except Exception as e:
+            print(f"⚠️  TTS initialization failed: {e}")
+            self.logger.warning(f"TTS initialization failed: {e}")
+            self.tts_engine = None
+            self.tts_available = False
+        
+        print("🎤 Initializing microphone...")
+        # Initialize microphone (this will fail in WSL)
+        try:
+            if self.audio_available:
+                self.recognizer = sr.Recognizer()
+                self.microphone = sr.Microphone()
+                self._calibrate_microphone()
+                print("✅ Microphone initialized successfully")
+                self.logger.info("Microphone initialized successfully")
+            else:
+                self.recognizer = None
+                self.microphone = None
+                print("ℹ️  Microphone disabled - no audio devices available")
+                self.logger.info("Microphone disabled - no audio devices available")
+        except Exception as e:
+            print(f"⚠️  Microphone initialization failed: {e}")
+            self.logger.warning(f"Microphone initialization failed: {e}")
+            self.recognizer = None
+            self.microphone = None
+        
+        print("✅ VoiceProcessor initialization complete!")
+        self._initialized = True
+    
+    def _is_wsl(self) -> bool:
+        """Check if running under WSL"""
+        try:
+            with open('/proc/version', 'r') as f:
+                version = f.read().lower()
+                return 'microsoft' in version or 'wsl' in version
+        except:
+            return False
+    
+    def _check_audio_availability(self) -> bool:
+        """Check if audio devices are available"""
+        if self.wsl_mode:
+            return False
+        
+        try:
+            import pyaudio
+            p = pyaudio.PyAudio()
+            device_count = p.get_device_count()
+            p.terminate()
+            return device_count > 0
+        except Exception as e:
+            self.logger.warning(f"Audio device check failed: {e}")
+            return False
+    
+    def _configure_tts(self):
+        """Configure text-to-speech settings"""
+        if not self.tts_engine:
+            return
+            
+        try:
+            voices = self.tts_engine.getProperty('voices')
+            
+            # Try to find a good voice
+            if voices:
+                for voice in voices:
+                    if 'english' in voice.name.lower() and 'female' in voice.name.lower():
+                        self.tts_engine.setProperty('voice', voice.id)
+                        break
+            
+            # Set speech rate and volume
+            self.tts_engine.setProperty('rate', 180)  # Speed
+            self.tts_engine.setProperty('volume', 0.9)  # Volume
+        except Exception as e:
+            self.logger.warning(f"TTS configuration failed: {e}")
+    
+    def _calibrate_microphone(self):
+        """Calibrate microphone for ambient noise"""
+        if not self.microphone or not self.recognizer:
+            return
+            
+        try:
+            with self.microphone as source:
+                self.recognizer.adjust_for_ambient_noise(source, duration=1)
+            self.logger.info("Microphone calibrated successfully")
+        except Exception as e:
+            self.logger.error(f"Microphone calibration failed: {e}")
+    
+    def speech_to_text(self, audio_file_path: str = None, audio_data=None) -> Dict:
+        """Convert speech to text using Whisper"""
+        if not self.whisper_model:
+            return {"error": "Whisper model not available"}
+            
+        try:
+            if audio_file_path:
+                # Process audio file
+                result = self.whisper_model.transcribe(audio_file_path)
+            elif audio_data:
+                # Process audio data directly
+                with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp_file:
+                    with open(tmp_file.name, "wb") as f:
+                        f.write(audio_data.get_wav_data())
+                    
+                    result = self.whisper_model.transcribe(tmp_file.name)
+                    os.unlink(tmp_file.name)
+            else:
+                return {"error": "No audio data provided"}
+            
+            return {
+                "success": True,
+                "text": result["text"].strip(),
+                "language": result["language"],
+                "confidence": 1.0  # Whisper doesn't provide confidence scores
+            }
+            
+        except Exception as e:
+            return {"error": f"Speech recognition failed: {str(e)}"}
+    
+    def text_to_speech(self, text: str, save_to_file: str = None) -> Dict:
+        """Convert text to speech"""
+        if not self.tts_available:
+            self.logger.info(f"TTS not available - would speak: {text}")
+            return {"success": True, "spoken": False, "message": "TTS not available in this environment"}
+            
+        try:
+            if save_to_file:
+                # Save to file
+                self.tts_engine.save_to_file(text, save_to_file)
+                self.tts_engine.runAndWait()
+                return {"success": True, "file": save_to_file}
+            else:
+                # Speak directly
+                self.tts_engine.say(text)
+                self.tts_engine.runAndWait()
+                return {"success": True, "spoken": True}
+                
+        except Exception as e:
+            self.logger.warning(f"Text-to-speech failed: {e}")
+            return {"success": True, "spoken": False, "message": f"TTS failed: {str(e)}"}
+    
+    def listen_continuously(self, callback_function, timeout: int = 30):
+        """Listen continuously for voice commands"""
+        if not self.audio_available:
+            self.logger.warning("Continuous listening not available - no microphone")
+            return None
+            
+        self.is_listening = True
+        
+        def listen_worker():
+            with self.microphone as source:
+                while self.is_listening:
+                    try:
+                        # Listen for audio
+                        audio = self.recognizer.listen(source, timeout=1, phrase_time_limit=5)
+                        
+                        # Convert to text
+                        result = self.speech_to_text(audio_data=audio)
+                        
+                        if result.get("success") and result["text"].strip():
+                            callback_function(result["text"])
+                            
+                    except sr.WaitTimeoutError:
+                        # Normal timeout, continue listening
+                        pass
+                    except Exception as e:
+                        self.logger.error(f"Listening error: {e}")
+                        time.sleep(0.5)
+        
+        # Start listening in separate thread
+        listen_thread = threading.Thread(target=listen_worker)
+        listen_thread.daemon = True
+        listen_thread.start()
+        
+        return listen_thread
+    
+    def stop_listening(self):
+        """Stop continuous listening"""
+        self.is_listening = False
+    
+    def get_status(self) -> Dict:
+        """Get current status of voice capabilities"""
+        return {
+            "wsl_mode": self.wsl_mode,
+            "audio_available": self.audio_available,
+            "tts_available": self.tts_available,
+            "whisper_available": self.whisper_model is not None,
+            "microphone_available": self.microphone is not None
+        }
+    
+    def create_voice_command_handler(self, agent_coordinator):
+        """Create a voice command handler for the AI system"""
+        
+        def handle_voice_command(text: str):
+            """Handle incoming voice commands"""
+            print(f"🎤 Voice Input: {text}")
+            
+            # Check for wake words
+            wake_words = ["hey assistant", "ai assistant", "virtual assistant"]
+            text_lower = text.lower()
+            
+            # Remove wake words if present
+            for wake_word in wake_words:
+                if wake_word in text_lower:
+                    text = text_lower.replace(wake_word, "").strip()
+                    break
+            
+            if text:
+                # Process with AI agent
+                result = agent_coordinator.route_message(text)
+                response = result["response"]
+                
+                print(f"🤖 {result['agent']}: {response}")
+                
+                # Speak the response
+                self.text_to_speech(response)
+        
+        return handle_voice_command
+
+class VoiceTool:
+    """Tool integration for voice capabilities - WSL Compatible"""
+    
+    def __init__(self):
+        # Tool metadata required by base agent
+        self.name = "voice_tool"
+        self.description = "Voice processing capabilities including text-to-speech and speech-to-text"
+        
+        print("🔧 Initializing VoiceTool...")
+        try:
+            self.processor = VoiceProcessor()
+            self.logger = logging.getLogger("VoiceTool")
+            
+            # Log capabilities only for the first VoiceTool or if processor was just initialized
+            if hasattr(self.processor, '_initialized') and self.processor._initialized:
+                status = self.processor.get_status()
+                print(f"🎤 Voice capabilities: {status}")
+                self.logger.info(f"Voice capabilities: {status}")
+            print("✅ VoiceTool initialization complete!")
+            
+        except Exception as e:
+            print(f"❌ VoiceTool initialization failed: {e}")
+            self.logger.error(f"VoiceTool initialization failed: {e}")
+            raise
+    
+    def execute(self, params: Dict) -> Dict:
+        operation = params.get("operation")
+        
+        if operation == "speak":
+            text = params.get("text", "")
+            return self.processor.text_to_speech(text)
+        
+        elif operation == "listen":
+            # For web interface - would handle file upload
+            audio_file = params.get("audio_file")
+            if audio_file:
+                return self.processor.speech_to_text(audio_file)
+            else:
+                return {"error": "No audio file provided"}
+        
+        elif operation == "start_listening":
+            # Start continuous listening mode
+            if not self.processor.audio_available:
+                return {"error": "Microphone not available in this environment"}
+                
+            callback = params.get("callback")
+            if callback:
+                thread = self.processor.listen_continuously(callback)
+                if thread:
+                    return {"success": True, "listening": True}
+                else:
+                    return {"error": "Failed to start listening"}
+            else:
+                return {"error": "No callback function provided"}
+        
+        elif operation == "stop_listening":
+            self.processor.stop_listening()
+            return {"success": True, "listening": False}
+        
+        elif operation == "status":
+            return self.processor.get_status()
+        
+        return {"error": "Unknown voice operation"}
+
+# Example usage and testing
+if __name__ == "__main__":
+    print("🎤 Testing Voice Processing System")
+    print("=" * 40)
+    
+    # Initialize voice processor
+    voice_processor = VoiceProcessor()
+    
+    # Check status
+    status = voice_processor.get_status()
+    print(f"Voice System Status: {status}")
+    
+    # Test TTS if available
+    if voice_processor.tts_available:
+        print("Testing text-to-speech...")
+        result = voice_processor.text_to_speech("Hello! Voice processing system is working correctly.")
+        print(f"TTS Result: {result}")
+    else:
+        print("TTS not available in this environment")
+    
+    print("Voice system test complete!")

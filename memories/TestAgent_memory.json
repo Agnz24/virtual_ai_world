@@ -1,0 +1,21 @@
+{
+  "short_term": [
+    {
+      "id": "535a0780-1f78-4188-8d12-a03601f160c2",
+      "timestamp": "2025-08-06T13:13:05.130923",
+      "role": "user",
+      "content": "Hello",
+      "metadata": {}
+    },
+    {
+      "id": "4a4798a6-6e37-4449-b655-538856190703",
+      "timestamp": "2025-08-06T13:13:20.268458",
+      "role": "assistant",
+      "content": "Hello! It's a pleasure to meet you. How can I assist you today?\n\n**Available Tools:**\n\n* `file_reader`: Read contents of files.\n* `file_writer`: Write content to files.\n\nPlease let me know what you would like to do.",
+      "metadata": {}
+    }
+  ],
+  "long_term": {},
+  "context": {},
+  "saved_at": "2025-08-06T13:13:20.268945"
+}

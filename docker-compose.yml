@@ -1,0 +1,31 @@
+
+version: '3.8'
+
+services:
+  virtual-ai-world:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./memories:/app/memories
+      - ./vector_db:/app/vector_db
+      - ./temp_files:/app/temp_files
+    environment:
+      - PYTHONPATH=/app
+      - LOCAL_ONLY=true
+    restart: unless-stopped
+    
+  # Optional: Add a database for production
+  # postgres:
+  #   image: postgres:13
+  #   environment:
+  #     POSTGRES_DB: virtual_ai_world
+  #     POSTGRES_USER: ai_user
+  #     POSTGRES_PASSWORD: secure_password
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+
+# volumes:
+#   postgres_data:
